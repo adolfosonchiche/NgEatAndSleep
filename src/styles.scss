@@ -1,1 +1,29 @@
-/* You can add global styles to this file, and also import other style files */
+// =====================================
+//  Bootstrap (con @use correcto)
+// =====================================
+@use "bootstrap" as *;
+
+// =====================================
+//  Fuentes e Iconos
+// =====================================
+@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200');
+
+
+
+// =====================================
+//  Librerías externas
+// =====================================
+
+// FontAwesome
+@import "../node_modules/@fortawesome/fontawesome-free/css/all.css";
+
+// Ng-Select theme
+@import "../node_modules/@ng-select/ng-select/themes/default.theme.css";
+
+// =====================================
+//  Estilos personalizados
+// =====================================
+.requerid-label::before {
+  content: "* ";
+  color: red;
+}

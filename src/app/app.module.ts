@@ -3,6 +3,13 @@ import { BrowserModule, provideClientHydration, withEventReplay } from '@angular
 
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
+import {FormsModule} from '@angular/forms';
+import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
+import {HTTP_INTERCEPTORS, provideHttpClient} from '@angular/common/http';
+import { AuthInterceptorService } from './core/services/other/interceptor/auth-interceptor.service';
+import { SharedModule } from './shared/shared.module';
+import { NgSelectModule } from '@ng-select/ng-select';
+
 
 @NgModule({
   declarations: [
@@ -10,10 +17,17 @@ import { AppComponent } from './app.component';
   ],
   imports: [
     BrowserModule,
-    AppRoutingModule
+    AppRoutingModule,
+    FormsModule,
+    BrowserAnimationsModule,
+    SharedModule,
+    NgSelectModule
+  ],
+  exports: [
+    FormsModule
   ],
   providers: [
-    provideClientHydration(withEventReplay())
+     { provide: HTTP_INTERCEPTORS, useClass: AuthInterceptorService, multi: true }
   ],
   bootstrap: [AppComponent]
 })
